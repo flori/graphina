@@ -1,8 +1,8 @@
 # CPU Monitoring
 #
 # These panels monitor CPU performance metrics on Linux systems.
-# Uses standard Linux tools like 'top', 'sensors', and '/proc/cpuinfo' for data
-# collection.
+# Uses standard Linux tools like 'top', 'sensors', 'turbostat', and
+# '/proc/cpuinfo' for data collection.
 
 cpu_usage_percentage:
   title: "CPU Usage %"
@@ -27,6 +27,14 @@ cpu_clock_average:
     awk '/cpu MHz/ {sum += $4; count++} END {if (count > 0) print 1000000 * sum/count}' /proc/cpuinfo
   format_value: as_hertz
   color: '#b8bb26'
+
+cpu_clock_bzy:
+  title: "CPU Clock Speed Bzy Hz"
+  interval: 1
+  command: |
+    sudo turbostat -q -n 1 -i 1 -S -s Bzy_MHz | awk 'NR>1 {print $NF * 1000000}'
+  format_value: as_hertz
+  color: '#b294bb'
 
 # Memory Usage Monitoring
 #
