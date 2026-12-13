@@ -90,6 +90,23 @@ class Graphina::Graph
       value.to_s
     end
 
+    # The as_integer method formats a numeric value into a string
+    # representation of its rounded integer value
+    #
+    # This method takes a numeric input, rounds it to the nearest whole number,
+    # converts it to an integer, and then returns its string representation. It
+    # serves as a formatter for scenarios where data values should be displayed
+    # as simple integers without any decimal places or additional units, e. g.
+    # RPM values.
+    #
+    # @param value [ Numeric ] the numeric value to be formatted as a rounded
+    #   integer
+    #
+    # @return [ String ] the string representation of the rounded integer value
+    def as_integer(value)
+      value.round.to_s
+    end
+
     # The derive_color_from_string method calculates a color value based on the
     # input string by generating an MD5 hash and selecting from a predefined
     # set of dark colors
