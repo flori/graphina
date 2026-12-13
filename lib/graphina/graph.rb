@@ -126,6 +126,7 @@ class Graphina::Graph
   # graphical data.
   def start
     install_handlers
+    perform enter_alternate_screen
     full_reset
     start_loop
   end
@@ -139,6 +140,7 @@ class Graphina::Graph
   # stopping the continuous update loop.
   def stop
     full_reset
+    perform exit_alternate_screen
     @continue = false
   end
 
@@ -432,7 +434,10 @@ class Graphina::Graph
   # performs a full reset, and another for the SIGWINCH signal that handles
   # terminal resize events by setting a flag and displaying a sleeping message
   def install_handlers
-    at_exit { full_reset }
+    at_exit do
+      full_reset
+      perform exit_alternate_screen
+    end
     trap(:SIGWINCH) do
       @full_reset = true
       perform reset, clear_screen, move_home, 'Zzz…'
