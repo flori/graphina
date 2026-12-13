@@ -1,5 +1,31 @@
 # Changes
 
+## 2026-12-13 v0.8.0
+
+### Features
+- Added `cpu_clock_bzy` panel to `x86_64-linux.yml` defaults, utilizing
+  `turbostat` to display busy-core clock speed.
+- Added `cpu_package_power` and `cpu_core_power` panels to `x86_64-linux.yml`
+  defaults, utilizing `turbostat` to display package and core power
+  consumption.
+- Added `as_integer` formatter to `Graphina::Graph::Formatters` to round
+  numeric values and return their string representation, intended for unitless
+  integer displays such as fan RPM.
+
+### Improvements
+- Updated `case_fan_rpm`, `cpu_fan_rpm`, `pump_fan_rpm`, and `gpu_fan_rpm`
+  panels in `x86_64-linux.yml` to use the `as_integer` formatter instead of
+  `as_default`, removing trailing `.0` from RPM values.
+- Added `-n` flag to all `sudo` invocations in `x86_64-linux.yml`,
+  `x86_64-darwin.yml`, and `arm64-darwin.yml` to prevent TTY password prompts
+  from blocking the render loop; missing credentials now result in an empty
+  panel.
+
+### Documentation
+- Added a note to `README.md` recommending a scoped `NOPASSWD` rule under
+  `/etc/sudoers.d/` for `turbostat` and `powermetrics` to support
+  non-interactive `sudo` usage.
+
 ## 2026-12-13 v0.7.0
 
 ### Features
