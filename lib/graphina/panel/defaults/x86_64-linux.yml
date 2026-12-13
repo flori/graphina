@@ -85,7 +85,7 @@ case_fan_rpm:
   interval: 1
   command: |
     sensors -j | jq '."nct6799-isa-0290".fan1.fan1_input'
-  format_value: as_default
+  format_value: as_integer
   color: '#83a598'
 
 case_fan_percentage:
@@ -102,7 +102,7 @@ cpu_fan_rpm:
   interval: 1
   command: |
     sensors -j | jq '."nct6799-isa-0290".fan2.fan2_input'
-  format_value: as_default
+  format_value: as_integer
   color: '#458588'
 
 cpu_fan_percentage:
@@ -119,7 +119,7 @@ pump_fan_rpm:
   interval: 1
   command: |
     sensors -j | jq '."nct6799-isa-0290".fan7.fan7_input'
-  format_value: as_default
+  format_value: as_integer
   color: '#689d6a'
 
 pump_fan_percentage:
@@ -142,7 +142,7 @@ gpu_fan_rpm:
   interval: 1
   command: |
     sensors -j | jq '."amdgpu-pci-0300".fan1.fan1_input'
-  format_value: as_default
+  format_value: as_integer
   color: '#b16286'
 
 # GPU Clock Speed Monitoring
