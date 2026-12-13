@@ -36,7 +36,7 @@ GemHadar do
   executables << 'graphina'
 
   dependency  'tins',             '~> 1.49'
-  dependency  'term-ansicolor',   '~> 1.11'
+  dependency  'term-ansicolor',   '~> 1.13'
   dependency  'const_conf',       '~> 0.4', '>= 0.4.3'
   dependency  'amatch',           '~> 0.5'
   dependency  'search_ui'

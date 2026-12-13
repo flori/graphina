@@ -26,7 +26,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency("gem_hadar".freeze, [">= 2.28.1".freeze])
   s.add_development_dependency("debug".freeze, ["~> 1.0".freeze])
   s.add_runtime_dependency("tins".freeze, ["~> 1.49".freeze])
-  s.add_runtime_dependency("term-ansicolor".freeze, ["~> 1.11".freeze])
+  s.add_runtime_dependency("term-ansicolor".freeze, ["~> 1.13".freeze])
   s.add_runtime_dependency("const_conf".freeze, ["~> 0.4".freeze, ">= 0.4.3".freeze])
   s.add_runtime_dependency("amatch".freeze, ["~> 0.5".freeze])
   s.add_runtime_dependency("search_ui".freeze, [">= 0".freeze])
