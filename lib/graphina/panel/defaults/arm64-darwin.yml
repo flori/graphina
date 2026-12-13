@@ -26,7 +26,7 @@ cpu_clock_average:
   title: "CPU Clock Speed Hz"
   interval: 1
   command: |
-    sudo powermetrics --show-usage-summary -s cpu_power -i 100 -n 9 | awk '/CPU [0-9]+ frequency: / { count++; sum += $4 } END { if (count > 0) { print 1000000 * sum / count } else { print 0 } }'
+    sudo -n powermetrics --show-usage-summary -s cpu_power -i 100 -n 9 | awk '/CPU [0-9]+ frequency: / { count++; sum += $4 } END { if (count > 0) { print 1000000 * sum / count } else { print 0 } }'
   format_value: as_hertz
   color: '#b8bb26'
 

@@ -79,6 +79,21 @@ These can be installed eplicitly via:
 graphina -S x86_64-darwin
 ```
 
+> **Note**: Several panels in the Linux and macOS defaults run
+> `turbostat` / `powermetrics` with `sudo`. To avoid a password prompt
+> interrupting the live graph, allow your user to run them without a
+> password. Add a file under `/etc/sudoers.d/` (verify paths first with
+> `which turbostat` / `which powermetrics`):
+>
+> ```
+> $USER ALL=(root) NOPASSWD: /usr/bin/turbostat
+> $USER ALL=(root) NOPASSWD: /usr/bin/powermetrics
+> ```
+>
+> Validate with `sudo visudo -cf /etc/sudoers.d/graphina`. The commands
+> already pass `sudo -n`, so if a rule is missing the affected panel
+> simply renders empty instead of blocking on a prompt.
+
 Then to use a specific panel:
 ```bash
 graphina -P cpu_usage_percentage
