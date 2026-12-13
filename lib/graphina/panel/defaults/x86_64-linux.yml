@@ -36,6 +36,22 @@ cpu_clock_bzy:
   format_value: as_hertz
   color: '#b294bb'
 
+cpu_package_power:
+  title: "CPU Package Power W"
+  interval: 1
+  command: |
+    sudo turbostat -q -n 1 -i 1 -S -s PkgWatt | awk 'NR>1'
+  format_value: as_default
+  color: '#cd6a51'
+
+cpu_core_power:
+  title: "CPU Core Power W"
+  interval: 1
+  command: |
+    sudo turbostat -q -n 1 -i 1 -S -s CorWatt | awk 'NR>1'
+  format_value: as_default
+  color: '#cd6a51'
+
 # Memory Usage Monitoring
 #
 # These panels track memory utilization on Linux systems.
